@@ -1,13 +1,23 @@
-# Fly.io — Telegram bot (HTTP servis kerak emas, polling ishlaydi)
-# Deploy: fly secrets set TELEGRAM_BOT_TOKEN=... && fly deploy
+# fly.toml app configuration file generated for abupharm-service on 2026-05-30T12:24:28Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
 app = 'abupharm-service'
-primary_region = 'fra'
+primary_region = 'ams'
 
 [build]
 
 [processes]
   app = 'python bot.py'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
 
 [[restart]]
   policy = 'always'
