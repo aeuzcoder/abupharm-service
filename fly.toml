@@ -1,0 +1,19 @@
+# Fly.io — Telegram bot (HTTP servis kerak emas, polling ishlaydi)
+# Deploy: fly secrets set TELEGRAM_BOT_TOKEN=... && fly deploy
+
+app = 'abupharm-service'
+primary_region = 'fra'
+
+[build]
+
+[processes]
+  app = 'python bot.py'
+
+[[restart]]
+  policy = 'always'
+  processes = ['app']
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '512mb'
+  processes = ['app']
